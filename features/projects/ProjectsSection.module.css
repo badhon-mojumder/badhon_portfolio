@@ -1,6 +1,12 @@
 .section {
-  margin-top: clamp(4rem, 11.5cqw, 8.625rem);
   scroll-margin-top: 2rem;
+}
+
+:global(html:not(.dark)) .section {
+  --projects-bg: #EEF5F4;
+  background: var(--projects-bg);
+  box-shadow: 0 0 0 100vmax var(--projects-bg);
+  clip-path: inset(clamp(-3rem, -4cqw, -1.5rem) -100vmax);
 }
 
 .tags, .links {
@@ -39,7 +45,9 @@
 
 .preview {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: 32%;
+  justify-content: center;
   gap: 2%;
   padding: 4%;
   background: var(--soft);

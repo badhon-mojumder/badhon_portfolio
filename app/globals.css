@@ -21,6 +21,7 @@
   --line: #405050;
   --outline: #889593;
 }
+html { scroll-padding-top: 80px; }
 body { background: var(--page); color: var(--ink); }
 button:enabled, a[href] { cursor: pointer; }
 button:enabled:hover, a[href]:hover { opacity: .8; }
@@ -36,6 +37,9 @@ nav, .navlinks, .tools, .languages, nav button, .actions, .action, dialog form {
   align-items: center;
 }
 nav {
+  position: sticky;
+  top: clamp(12px, 1vw, 13px);
+  z-index: 10;
   padding: 0 .72cqw 0 1.15cqw;
   justify-content: space-between;
   height: 5.5cqw;

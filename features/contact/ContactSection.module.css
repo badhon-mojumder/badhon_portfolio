@@ -1,0 +1,74 @@
+.section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 3.57cqw, 2.7rem);
+  align-items: start;
+  scroll-margin-top: 2rem;
+}
+
+:global(html:not(.dark)) .section {
+  --contact-bg: #EEF5F4;
+  background: var(--contact-bg);
+  box-shadow: 0 0 0 100vmax var(--contact-bg);
+  clip-path: inset(clamp(-3rem, -4cqw, -1.5rem) -100vmax min(-50px, -6vw));
+}
+
+.section h2 {
+  font-size: clamp(2.75rem, 5.72cqw, 4.3rem);
+  font-weight: 730;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.section p {
+  max-width: 27em;
+  margin-top: clamp(1rem, 1.8cqw, 1.375rem);
+  font-size: clamp(1.0625rem, 1.61cqw, 1.22rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.card {
+  padding: .7cqw clamp(1rem, 2.14cqw, 1.625rem);
+  border-radius: clamp(1.5rem, 2.5cqw, 1.875rem);
+  background: var(--nav);
+  font-style: normal;
+  font-size: clamp(.875rem, 1.43cqw, 1.075rem);
+}
+
+.card a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(.625rem, 1.43cqw, 1.075rem);
+  align-items: center;
+  min-height: clamp(4.5rem, 6.43cqw, 4.825rem);
+  padding-block: .75rem;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.card svg {
+  width: 1.45em;
+  height: 1.45em;
+  color: var(--muted);
+}
+
+.card svg:first-child { color: var(--accent); }
+
+.label {
+  display: block;
+  font-size: max(.75em, .75rem);
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+
+@container (width < 900px) {
+  .section { grid-template-columns: minmax(0, 1fr); }
+  .section :global(.action) { min-height: 46px; font-size: 1rem; }
+  .section :global(.action) svg { width: 20px; height: 20px; }
+}
+
+@container (width < 360px) {
+  .section :global(.action) { font-size: .875rem; padding-inline: .65rem; }
+  .card a { align-items: start; }
+}

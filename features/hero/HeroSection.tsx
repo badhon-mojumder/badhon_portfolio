@@ -13,7 +13,7 @@ export function HeroSection() {
         <ul id="skills" aria-label="Skills">
           {skills.map(skill => <li key={skill}>{skill}</li>)}
         </ul>
-        <div className="actions" id="contact">
+        <div className="actions">
           <ActionLink href={links.cv} download>
             <Download aria-hidden="true" strokeWidth={2.6} />
             <span>{copy.en.download}</span><span lang="bn">{copy.bn.download}</span>

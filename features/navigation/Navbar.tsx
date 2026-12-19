@@ -5,14 +5,14 @@ import { Menu, Moon, Search, ShieldUser, Sun, X } from "lucide-react";
 
 const items = [
   ["Experience", "অভিজ্ঞতা", ""],
-  ["Projects", "প্রকল্প", "#projects"],
+  ["Projects", "প্রকল্প", "#portfolio-projects"],
   ["Teaching", "শিক্ষাদান", ""],
   ["Research", "গবেষণা", ""],
-  ["Education", "শিক্ষা", "#education"],
+  ["Education", "শিক্ষা", "#portfolio-education"],
   ["Contact", "যোগাযোগ", "#contact"],
 ];
 const destinations = [
-  ["Badhon", "বাঁধন", "#home"], ["Skills", "দক্ষতা", "#skills"],
+  ["Badhon", "বাঁধন", "#home"], ["Skills", "দক্ষতা", "#technical-skills"],
   ...items.filter(item => item[2]),
 ];
 

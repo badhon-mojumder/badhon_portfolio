@@ -21,4 +21,4 @@ export const copy = {
 };
 
 // Supply real destinations before publishing.
-export const links = { cv: "", contact: "" };
+export const links = { cv: "", contact: "#contact" };

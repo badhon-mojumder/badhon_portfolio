@@ -1,5 +1,4 @@
 .section {
-  margin-top: clamp(4rem, 11.5cqw, 8.625rem);
   scroll-margin-top: 2rem;
   font-size: clamp(.875rem, 1.32cqw, 1rem);
 }

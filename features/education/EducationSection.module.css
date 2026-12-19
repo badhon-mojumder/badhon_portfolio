@@ -1,0 +1,109 @@
+.section {
+  scroll-margin-top: 2rem;
+  --education-scale: .8;
+  font-size: calc(clamp(1rem, 1.67cqw, 1.25rem) * var(--education-scale));
+  line-height: 1.5;
+}
+
+.section h2 {
+  font-size: calc(clamp(2rem, 4.7cqw, 3.5rem) * var(--education-scale));
+  font-weight: 730;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.cards, .panel {
+  display: grid;
+  gap: clamp(1rem, 1.43cqw, 1.25rem);
+  margin-top: clamp(1.5rem, 2.86cqw, 2.25rem);
+}
+
+.cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card, .panel {
+  padding: clamp(1.25rem, 2.15cqw, 1.625rem);
+  border-radius: clamp(1.5rem, 2.15cqw, 1.625rem);
+}
+
+.card {
+  border: 1px solid var(--line);
+}
+
+.label {
+  text-transform: uppercase;
+  font-size: max(.8125rem * var(--education-scale), .75em);
+  letter-spacing: .04em;
+  font-weight: 500;
+}
+
+.card h3, .panel h4 {
+  margin-block: .5em .3em;
+  font-size: 1.25em;
+  line-height: 1.4;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.result {
+  margin-top: .75em;
+  font-weight: 500;
+}
+
+.panel {
+  grid-template-columns: auto 1fr 23%;
+  background: var(--nav);
+  padding-block: 1.25rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, var(--page));
+}
+
+.panel .label {
+  color: var(--muted);
+  margin-top: .35em;
+}
+
+.panel h4, .panel p {
+  font-size: 1.125em;
+}
+
+.panel a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  margin-top: 1em;
+  padding: .65em 1.1em;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.panel img {
+  width: 100%;
+  height: auto;
+  align-self: center;
+  border-radius: 1rem;
+}
+
+@container (width < 850px) {
+  .cards { grid-template-columns: 1fr; }
+  .panel { grid-template-columns: auto 1fr 34%; }
+}
+
+@container (width < 590px) {
+  .panel { grid-template-columns: auto 1fr; }
+  .panel img { grid-column: 1 / -1; }
+  .icon { width: 2.25em; }
+  .panel a { font-size: calc(.875rem * var(--education-scale)); }
+}
