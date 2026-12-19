@@ -1,0 +1,72 @@
+.about {
+  margin-top: clamp(4rem, 11.5cqw, 8.625rem);
+  scroll-margin-top: 2rem;
+}
+
+.about h2 {
+  font-size: clamp(2.25rem, 3.75cqw, 2.8125rem);
+  font-weight: 730;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2cqw, 1.5rem);
+  margin-top: clamp(1.75rem, 3.7cqw, 2.8rem);
+}
+
+.card {
+  padding: clamp(1rem, 2.4cqw, 1.8125rem);
+  background: var(--nav);
+  border: 1px solid var(--line);
+  border-radius: clamp(1rem, 1.86cqw, 1.4rem);
+  color: var(--muted);
+  font-size: clamp(1rem, 1.55cqw, 1.1625rem);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.card h3 {
+  color: var(--ink);
+  font-size: clamp(1.25rem, 1.8cqw, 1.35rem);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  margin-block: .15em 1.2em;
+}
+
+.card p + p {
+  margin-top: 1em;
+}
+
+.traits {
+  margin-top: 1.35em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.375;
+}
+
+.traits li {
+  border-radius: 99px;
+  padding: .375rem .6875rem;
+  color: #c4bdf9;
+  background: #1e1e35;
+  border: 1px solid #393563;
+}
+
+.traits li:nth-child(even) {
+  color: #70d6ff;
+  background: #132331;
+  border-color: #1b4b63;
+}
+
+@container (width < 800px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,86 @@
+.section {
+  margin-top: clamp(4rem, 11.5cqw, 8.625rem);
+  scroll-margin-top: 2rem;
+  font-size: clamp(.875rem, 1.32cqw, 1rem);
+}
+
+.section h2 {
+  font-size: clamp(2rem, 3.75cqw, 2.8125rem);
+  font-weight: 730;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  margin-bottom: 1em;
+}
+
+.filters, .skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55em;
+}
+
+.filters button, .skills li {
+  display: inline-flex;
+  align-items: center;
+  padding: .6em 1em;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--nav);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.filters button[aria-pressed="true"] {
+  color: #101616;
+  background: linear-gradient(120deg, #9286ff, #3cc6ff);
+  border-color: transparent;
+  font-weight: 650;
+}
+
+.filters button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skills {
+  margin-top: 1.15em;
+}
+
+.skills li {
+  gap: .55em;
+  max-width: 100%;
+  padding-block: .72em;
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--brand) 16%, var(--nav)), var(--nav));
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--line));
+}
+
+.skills :is(img, svg) {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+  object-fit: contain;
+  color: color-mix(in srgb, var(--brand) 70%, var(--ink));
+}
+
+:global(.dark) .skills img:is([src$="github-icon.svg"], [src$="mysql-icon.svg"]) {
+  filter: brightness(0) invert(1);
+}
+
+@media (hover: hover) {
+  .filters button:hover, .skills li:hover {
+    border-color: var(--brand, var(--accent));
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .filters button, .skills li {
+    transition: transform .18s ease, border-color .18s ease;
+  }
+
+  .filters button:hover, .skills li:hover {
+    transform: translateY(-2px);
+  }
+}
