@@ -51,13 +51,16 @@ nav {
   color: var(--muted);
 }
 .logo {
+  --logo-color: #006a6a;
   display: grid;
   place-items: center;
   border-radius: 50%;
   width: 3.95cqw;
   aspect-ratio: 1;
-  background: #006a6a;
-  border: .28cqw solid var(--line);
+  background:
+    linear-gradient(var(--logo-color), var(--logo-color)) padding-box,
+    conic-gradient(var(--logo-color) var(--progress, 0%), var(--line) 0) border-box;
+  border: .28cqw solid transparent;
   box-shadow: inset 0 0 0 .17cqw var(--nav);
   color: white;
   font-size: 1.5cqw;

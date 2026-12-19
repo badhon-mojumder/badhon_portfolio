@@ -4,16 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, Moon, Search, ShieldUser, Sun, X } from "lucide-react";
 
 const items = [
-  ["Experience", "অভিজ্ঞতা", ""],
+  ["Home", "হোম", "#home"],
+  ["About", "আমার সম্পর্কে", "#about"],
+  ["Skills", "দক্ষতা", "#technical-skills"],
   ["Projects", "প্রকল্প", "#portfolio-projects"],
-  ["Teaching", "শিক্ষাদান", ""],
-  ["Research", "গবেষণা", ""],
   ["Education", "শিক্ষা", "#portfolio-education"],
   ["Contact", "যোগাযোগ", "#contact"],
-];
-const destinations = [
-  ["Badhon", "বাঁধন", "#home"], ["Skills", "দক্ষতা", "#technical-skills"],
-  ...items.filter(item => item[2]),
 ];
 
 export function Navbar() {
@@ -21,7 +17,28 @@ export function Navbar() {
   const [dark, setDark] = useState(false);
   const [query, setQuery] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
+  const logo = useRef<HTMLAnchorElement>(null);
   const label = bn ? 1 : 0;
+
+  useEffect(() => {
+    function updateProgress() {
+      const root = document.documentElement;
+      const range = root.scrollHeight - root.clientHeight;
+      const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+      logo.current?.style.setProperty("--progress", `${progress * 100}%`);
+    }
+
+    const observer = new ResizeObserver(updateProgress);
+    observer.observe(document.body);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -34,16 +51,16 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
 
-  const matches = destinations.filter(item =>
+  const matches = items.filter(item =>
     item.slice(0, 2).join(" ").toLowerCase().includes(query.trim().toLowerCase())
   );
 
   return (
     <nav aria-label="Main">
-      <a className="logo" href="#home" aria-label="Badhon Mojumder">B</a>
+      <a ref={logo} className="logo" href="#home" aria-label="Badhon Mojumder">B</a>
       <div className="navlinks">
         {items.map(item => (
-          <a key={item[0]} href={item[2] || undefined} aria-disabled={!item[2]}>{item[label]}</a>
+          <a key={item[0]} href={item[2]}>{item[label]}</a>
         ))}
       </div>
       <div className="tools">
