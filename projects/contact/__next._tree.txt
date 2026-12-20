@@ -1,7 +1,7 @@
-:HL["/badhon_portfolio/_next/static/chunks/2xa2nhb5nolgy.css","style"]
+:HL["/badhon_portfolio/_next/static/chunks/0_xp0amqe4kmh.css","style"]
 :HL["/badhon_portfolio/_next/static/media/inter-s.p.420__ss3dhcn3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/badhon_portfolio/_next/static/chunks/0ru23f_f4f7pp.css","style"]
+:HL["/badhon_portfolio/_next/static/chunks/2asb53i9bc0zd.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"contact","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"l5NGz9N1G2YQQg3x13x9d","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"TNdrB2SQLESO7GaT4F4Xh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
