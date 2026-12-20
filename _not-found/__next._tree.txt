@@ -1,4 +1,4 @@
-:HL["/badhon_portfolio/_next/static/chunks/0_xp0amqe4kmh.css","style"]
+:HL["/badhon_portfolio/_next/static/chunks/32mu-z6qu68gl.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"TNdrB2SQLESO7GaT4F4Xh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"nimhM8Apr7xZdXWyK5Tv8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
