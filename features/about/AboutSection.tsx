@@ -1,3 +1,6 @@
+"use client";
+
+import { useBangla } from "@/components/ui/preferences";
 import type { ReactNode } from "react";
 import styles from "./AboutSection.module.css";
 
@@ -14,10 +17,22 @@ function AboutCard({ title, children }: {
 }
 
 export function AboutSection() {
+  const bn = useBangla();
   return (
-    <section id="about" lang="en" aria-labelledby="about-heading" className={styles.about}>
-      <h2 id="about-heading">About Me</h2>
+    <section id="about" aria-labelledby="about-heading" className={styles.about}>
+      <h2 id="about-heading">{bn ? "আমার সম্পর্কে" : "About Me"}</h2>
       <div className={styles.cards}>
+        {bn ? <>
+          <AboutCard title="মোবাইল অ্যাপ তৈরি">
+            <p>আমি খুলনার নর্থ ওয়েস্টার্ন ইউনিভার্সিটিতে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং পড়ছি। ফ্লাটার দিয়ে সহজে ব্যবহারযোগ্য অ্যাপ তৈরি করতে ভালোবাসি।</p>
+            <p>আমার কাজের মূল বিষয় Flutter, Dart, Provider, Firebase, REST API এবং ডেটাবেস। কোড পরিষ্কার রাখা, ইন্টারফেসের খুঁটিনাটি এবং বাস্তব সমস্যা সমাধানে গুরুত্ব দিই।</p>
+          </AboutCard>
+          <AboutCard title="যেভাবে শিখি">
+            <p>কৌতূহল আর নিয়মিত অনুশীলন আমাকে এগিয়ে নিয়ে যায়। কোডিং সমস্যা সমাধান করি, নতুন প্রযুক্তি শিখি এবং প্রকল্পে কাজে লাগাই।</p>
+            <p>অন্যদের সঙ্গে কাজ করে শিখতে এবং মানুষের কাজে লাগে এমন সফটওয়্যার তৈরিতে অবদান রাখতে চাই।</p>
+            <ul className={styles.traits}><li>কৌতূহলী</li><li>সমস্যা সমাধান</li><li>নিয়মিত শেখা</li><li>খুঁটিনাটিতে মনোযোগ</li></ul>
+          </AboutCard>
+        </> : <>
         <AboutCard title="Building mobile experiences">
           <p>
             I&apos;m a Computer Science and Engineering student at North Western
@@ -50,6 +65,7 @@ export function AboutSection() {
             <li>Detail-Oriented</li>
           </ul>
         </AboutCard>
+        </>}
       </div>
     </section>
   );

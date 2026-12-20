@@ -14,9 +14,11 @@ export function PhotoCollage() {
       {[photos.slice(0, 3), photos.slice(3)].map(row => (
         <div key={row[0][0]}>
           {row.map(([file, alt, width, height, objectPosition]) => (
-            <Image key={file} src={`/images/hero/${file}.jpeg`} alt={alt}
-              width={width} height={height} style={{ aspectRatio: `${width}/${height}`, objectPosition }}
-              sizes={`(max-width: 960px) ${Math.ceil(width / 6.5)}vw, ${width}px`} />
+            <div className="photo-frame" key={file}>
+              <Image src={`${process.env.NEXT_PUBLIC_PAGES || ""}/images/hero/${file}.jpeg`} alt={alt}
+                width={width} height={height} style={{ aspectRatio: `${width}/${height}`, objectPosition }}
+                sizes={`(max-width: 960px) ${Math.ceil(width / 6.5)}vw, ${width}px`} />
+            </div>
           ))}
         </div>
       ))}

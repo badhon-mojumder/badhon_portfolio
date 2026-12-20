@@ -20,5 +20,7 @@ export const copy = {
   },
 };
 
-// Supply real destinations before publishing.
-export const links = { cv: "", contact: "#contact" };
+export const links = {
+  cv: `${process.env.NEXT_PUBLIC_PAGES || ""}/Badhon_Mojumder_Flutter_Developer_Resume.pdf`,
+  contact: "#contact",
+};

@@ -34,3 +34,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## GitHub Pages
+
+The public portfolio is served from [GitHub Pages](https://badhon-mojumder.github.io/badhon_portfolio/). The `gh-pages` branch contains only the exported site. The Next.js server and owner dashboard remain separate.
+
+Run `npm ci` and `npm run build:pages` with Node.js 24. The last line gives the static output directory. Keep the generated `.nojekyll` file so GitHub serves the Next.js assets. Publish only that directory to the root of the `gh-pages` branch. Never publish the workspace, local credentials, emulator files or Flutter build directories.
+
+GitHub Pages displays the Admin sign-in screen with disabled inputs. Authentication and the owner dashboard require the server build. The Download CV button serves `public/Badhon_Mojumder_Flutter_Developer_Resume.pdf`. The older draft is excluded in `scripts/build-pages.mjs`.

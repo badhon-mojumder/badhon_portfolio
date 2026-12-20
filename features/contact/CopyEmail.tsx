@@ -1,9 +1,11 @@
 "use client";
 
+import { useBangla } from "@/components/ui/preferences";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function CopyEmail({ email }: { email: string }) {
+  const bn = useBangla();
   const [status, setStatus] = useState<"idle" | "copied" | "blocked">("idle");
 
   useEffect(() => {
@@ -26,11 +28,11 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <>
       <button type="button" className="action" onClick={copy} aria-live="polite">
-        <Icon aria-hidden="true" /> {copied ? "Copied!" : "Copy email"}
+        <Icon aria-hidden="true" /> {bn ? (copied ? "কপি হয়েছে" : "ইমেইল কপি") : (copied ? "Copied!" : "Copy email")}
       </button>
       {status === "blocked" && (
         <span role="status" className="basis-full text-sm wrap-anywhere">
-          Copy manually — <span className="select-all">{email}</span>
+          {bn ? "নিজে কপি করুন" : "Copy manually"} — <span className="select-all">{email}</span>
         </span>
       )}
     </>

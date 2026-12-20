@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { AboutSection } from "@/features/about/AboutSection";
 import { ContactSection } from "@/features/contact/ContactSection";
 import { EducationSection } from "@/features/education/EducationSection";
@@ -18,6 +19,7 @@ export default function Home() {
           <ProjectsSection />
           <EducationSection />
           <ContactSection />
+          <ScrollReveal />
         </main>
       </div>
       <footer className="relative grid min-h-[72px] place-items-center bg-(--page) px-4 py-3 text-center text-xs text-(--muted) sm:text-[15px]">

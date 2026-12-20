@@ -53,25 +53,17 @@
   background: var(--soft);
 }
 
-.preview a {
+.preview button {
   border-radius: .5rem;
   box-shadow: 0 4px 15px #10191924;
   overflow: hidden;
   cursor: zoom-in;
 }
 
-.preview a:focus-visible { outline: 3px solid var(--accent); }
+.preview button:focus-visible { outline: 3px solid var(--accent); }
 .preview img { width: 100%; height: auto; }
 
-.placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 453 / 210;
-  background: repeating-linear-gradient(135deg, transparent 0 12px,
-    color-mix(in srgb, var(--line) 55%, transparent) 12px 13px), var(--soft);
-  font: .8125rem monospace;
-  color: var(--ink);
-}
+
 
 .loadMore {
   display: flex;
@@ -88,6 +80,18 @@
 }
 
 .loadMore:focus-visible { outline: 3px solid var(--accent); }
+
+@media (hover: hover) {
+  .loadMore:hover {
+    background-color: color-mix(in srgb, var(--soft) 90%, var(--accent));
+    box-shadow: 0 5px 14px #10191924;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .loadMore svg { transition: translate 180ms ease-out; }
+  .loadMore:hover svg { translate: 4px 0; }
+}
 
 .body {
   flex: 1;
@@ -129,15 +133,9 @@
 }
 
 .links { margin-top: auto; }
-.links span { font-size: .8125rem; }
-.links a {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin: -.5rem;
-  color: var(--accent);
-}
+.links a { color: var(--accent); min-height: 44px; }
+.card .links a { min-width: 44px; align-items: center; }
+.card .links a:last-child { justify-content: flex-end; }
 
 @container (width < 960px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -146,3 +144,16 @@
 @container (width < 640px) {
   .grid { grid-template-columns: 1fr; }
 }
+
+.links a { display: flex; width: auto; gap: 6px; margin: 0; font-size: 14px; font-weight: 600; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .grid .card { transition: translate .24s, box-shadow .24s, background-color .3s; }
+  .card:hover { translate: 0 -5px; box-shadow: 0 14px 28px #10191920; }
+  .preview img, .links svg { transition: transform .25s; }
+  .preview button:hover img { transform: scale(1.045); }
+  .links a:last-child:hover svg { transform: translate(3px,-3px); }
+}
+
+.details { width: min(90%, 700px); margin: auto; padding: 6vh 0; }
+.details h1 { font-size: clamp(32px, 4vw, 52px); margin: 28px 0 18px; }
+.details .preview { border-radius: 20px; }

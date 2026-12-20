@@ -75,11 +75,11 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .filters button, .skills li {
+  .skills li {
     transition: transform .18s ease, border-color .18s ease;
   }
 
-  .filters button:hover, .skills li:hover {
+  .skills li:hover {
     transform: translateY(-2px);
   }
 }
