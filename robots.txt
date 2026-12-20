@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://badhon-mojumder.github.io/badhon_portfolio/sitemap.xml

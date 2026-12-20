@@ -1,0 +1,34 @@
+1:"$Sreact.fragment"
+2:"/badhon_portfolio/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+8:"/badhon_portfolio/_next/static/chunks/0lmtn3blokb99.js"
+9:"/badhon_portfolio/_next/static/chunks/1ltz7s821bau6.js"
+a:I[47994,["$2","$8","$9"],"Navbar"]
+b:I[69822,["$2","$8","$9"],"HeroSection"]
+c:I[8982,["$2","$8","$9"],"AboutSection"]
+d:I[93444,["$2","$8","$9"],"TechnicalSkills"]
+e:I[60868,["$2","$8","$9"],"ProjectsSection"]
+f:"EducationSection"
+10:I[93925,["$2","$8","$9"],"$f"]
+11:I[77792,["$2","$8","$9"],"ContactSection"]
+12:I[56348,["$2","$8","$9"],"ScrollReveal"]
+13:I[97367,["$2"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2"],"$19"]
+1b:I[27201,["$2"],"IconMark"]
+:HL["/badhon_portfolio/_next/static/chunks/14d8lmjdmp582.css","style"]
+:HL["/badhon_portfolio/_next/static/chunks/0y12-2elb99mi.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","div",null,{"className":"portfolio","id":"home","children":[["$","$La",null,{}],["$","main",null,{"className":"flex flex-col gap-[clamp(3rem,8cqw,6rem)]","children":[["$","$Lb",null,{}],["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$L10",null,{}],["$","$L11",null,{}],["$","$L12",null,{}]]}]]}],["$","footer",null,{"className":"relative grid min-h-[72px] place-items-center bg-(--page) px-4 py-3 text-center text-xs text-(--muted) sm:text-[15px]","children":["$","p",null,{"className":"text-balance wrap-anywhere","children":"© 2026 Badhon Mojumder · badhon-mojumder.github.io"}]}]],[["$","link","0",{"rel":"stylesheet","href":"/badhon_portfolio/_next/static/chunks/0y12-2elb99mi.css","precedence":"next"}],["$","script","script-0",{"src":"/badhon_portfolio/_next/static/chunks/0lmtn3blokb99.js","async":true}],["$","script","script-1",{"src":"/badhon_portfolio/_next/static/chunks/1ltz7s821bau6.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$6"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/badhon_portfolio/_next/static/chunks/14d8lmjdmp582.css","precedence":"next"}],["$","script","script-0",{"src":"/badhon_portfolio/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"suppressHydrationWarning":true,"lang":"en","className":"XjhWda_className","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try {\n          const root = document.documentElement;\n          if (localStorage.getItem(\"theme\") === \"dark\") root.classList.add(\"dark\");\n          if (localStorage.getItem(\"language\") === \"bn\") root.lang = \"bn\";\n        } catch {}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Badhon Mojumder — Flutter Developer"}],["$","meta","1",{"name":"description","content":"Badhon Mojumder — Flutter Developer building cross-platform mobile applications."}],["$","meta","2",{"property":"og:title","content":"Badhon Mojumder | Flutter Developer"}],["$","meta","3",{"property":"og:description","content":"Explore Flutter apps, screenshots, technical skills and contact information."}],["$","meta","4",{"property":"og:image","content":"https://badhon-mojumder.github.io/badhon_portfolio/portfolio-preview.jpg"}],["$","meta","5",{"property":"og:image:width","content":"1200"}],["$","meta","6",{"property":"og:image:height","content":"630"}],["$","meta","7",{"property":"og:image:alt","content":"Badhon Mojumder — Flutter Developer"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Badhon Mojumder | Flutter Developer"}],["$","meta","11",{"name":"twitter:description","content":"Explore Flutter apps, screenshots, technical skills and contact information."}],["$","meta","12",{"name":"twitter:image","content":"https://badhon-mojumder.github.io/badhon_portfolio/portfolio-preview.jpg"}],["$","meta","13",{"name":"twitter:image:alt","content":"Badhon Mojumder — Flutter Developer"}],["$","meta","14",{"name":"twitter:image:width","content":"1200"}],["$","meta","15",{"name":"twitter:image:height","content":"630"}],["$","link","16",{"rel":"icon","href":"https://badhon-mojumder.github.io/badhon_portfolio/brand.svg"}],["$","$L1b","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$6"}},"u":"$@1d","b":"N2HwCXQgJa2yTTfdrWP9X"}
+15:null
+6:300
+1d:true
+6:C
+5:"$undefined"
+1c:"$undefined"
+16:"$undefined"
