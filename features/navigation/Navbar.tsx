@@ -39,7 +39,7 @@ function AdminLink({ children, className, onClick }: {
   onClick?: () => void;
 }) {
   const prefix = process.env.NEXT_PUBLIC_PAGES;
-  return prefix
+  return prefix !== undefined
     ? <a href={`${prefix}/admin/`} className={className} onClick={onClick}>{children}</a>
     : <Link href="/admin" className={className} onClick={onClick}>{children}</Link>;
 }

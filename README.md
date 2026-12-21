@@ -37,8 +37,10 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## GitHub Pages
 
-The public portfolio is served from [GitHub Pages](https://badhon-mojumder.github.io/badhon_portfolio/). The `gh-pages` branch contains only the exported site. The Next.js server and owner dashboard remain separate.
+The public portfolio is served from [GitHub Pages](https://badhon-mojumder.github.io/). The Next.js server and owner dashboard remain separate.
 
-Run `npm ci` and `npm run build:pages` with Node.js 24. The last line gives the static output directory. Keep the generated `.nojekyll` file so GitHub serves the Next.js assets. Publish only that directory to the root of the `gh-pages` branch. Never publish the workspace, local credentials, emulator files or Flutter build directories.
+Run `npm ci` and `npm run build:pages` with Node.js 24. The last line gives the static output directory. Keep the generated `.nojekyll` file so GitHub serves the Next.js assets. Publish only that directory to the root of the `main` branch in `badhon-mojumder/badhon-mojumder.github.io`. Never publish the workspace, local credentials, emulator files or Flutter build directories.
+
+For the original [project URL](https://badhon-mojumder.github.io/badhon_portfolio/), run `npm run build:pages -- --project` and publish that separate export to the `gh-pages` branch of `badhon_portfolio`.
 
 GitHub Pages displays the Admin sign-in screen with disabled inputs. Authentication and the owner dashboard require the server build. The Download CV button serves `public/Badhon_Mojumder_Flutter_Developer_Resume.pdf`. The older draft is excluded in `scripts/build-pages.mjs`.

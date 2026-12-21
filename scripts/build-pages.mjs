@@ -3,7 +3,7 @@ import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const root = process.cwd();
-const prefix = "/badhon_portfolio";
+const prefix = process.argv.includes("--project") ? "/badhon_portfolio" : "";
 mkdirSync(".next", { recursive: true });
 const stage = mkdtempSync(resolve(".next/pages-"));
 for (const file of ["app", "features", "components", "public", "tsconfig.json", "package.json"]) {
