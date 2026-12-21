@@ -69,12 +69,11 @@
 
 @container (width < 540px) {
   .section h2 { margin-bottom: 1.25rem; }
-  .filters, .skills {
+  .filters, .skills { gap: 7px; font-size: .8125rem; }
+  .filters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .5rem;
   }
-  .filters { font-size: .8125rem; }
   .filters button {
     justify-content: center;
     min-height: 44px;
@@ -82,26 +81,7 @@
     border-radius: 12px;
     text-wrap: balance;
   }
-  .skills {
-    grid-auto-flow: dense;
-    margin-top: 1.25rem;
-    font-size: clamp(.8125rem, 4cqw, .9375rem);
-  }
-  .skills li {
-    min-height: 3.2em;
-    padding: .55em clamp(.5rem, 3.4cqw, 1rem);
-    gap: .6em;
-    border-radius: 12px;
-    overflow-wrap: anywhere;
-    background: color-mix(in srgb, var(--brand) 6%, var(--page));
-    border-color: color-mix(in srgb, var(--brand) 22%, var(--line));
-  }
-  .skills :is(img, svg) { width: 1.45em; height: 1.45em; }
-  .skills .wide, .skills li:only-child { grid-column: 1 / -1; }
-}
-
-@container (width < 310px) {
-  .skills li { padding-inline: .4rem; gap: .4em; }
+  .skills li { padding: .5em .75em; gap: .45em; border-radius: 9px; }
 }
 
 @media (hover: hover) {

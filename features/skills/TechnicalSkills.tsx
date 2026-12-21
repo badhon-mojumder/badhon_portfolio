@@ -12,9 +12,8 @@ const filters: Record<string, Skill[]> = { All: Object.values(categories).flat()
 
 function SkillPill({ skill: [name, Icon, color] }: { skill: Skill }) {
   const bn = useBangla();
-  const wide = name === "Cross-Platform Development" || name === "SharedPreferences";
   return (
-    <li className={wide ? styles.wide : undefined} style={{ "--brand": color } as CSSProperties}>
+    <li style={{ "--brand": color } as CSSProperties}>
       {typeof Icon === "string" ? (
         <Image src={`${process.env.NEXT_PUBLIC_PAGES || ""}/images/skills/${Icon}.svg`} width={20} height={20} alt="" />
       ) : (
