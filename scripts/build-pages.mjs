@@ -3,7 +3,6 @@ import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const root = process.cwd();
-const prefix = process.argv.includes("--project") ? "/badhon_portfolio" : "";
 mkdirSync(".next", { recursive: true });
 const stage = mkdtempSync(resolve(".next/pages-"));
 for (const file of ["app", "features", "components", "public", "tsconfig.json", "package.json"]) {
@@ -28,7 +27,7 @@ for (const route of ["robots", "sitemap"]) {
   appendFileSync(join(stage, "app", route + ".ts"), '\nexport const dynamic = "force-static";\n');
 }
 writeFileSync(join(stage, "next.config.mjs"), `export default {
-  output: "export", basePath: "${prefix}", trailingSlash: true,
+  output: "export", trailingSlash: true,
   experimental: { cpus: 2 },
   images: { unoptimized: true },
   turbopack: {
@@ -38,7 +37,7 @@ writeFileSync(join(stage, "next.config.mjs"), `export default {
 };`);
 execFileSync(process.execPath, [resolve("node_modules/next/dist/bin/next"), "build"], {
   cwd: stage, stdio: "inherit",
-  env: { ...process.env, NEXT_PUBLIC_PAGES: prefix, SITE_URL: "https://badhon-mojumder.github.io" + prefix + "/" },
+  env: { ...process.env, NEXT_PUBLIC_PAGES: "", SITE_URL: "https://badhon-mojumder.github.io/" },
 });
 writeFileSync(join(stage, "out/.nojekyll"), "");
 console.log(join(stage, "out"));
