@@ -22,9 +22,9 @@ export default function Home() {
           <ScrollReveal />
         </main>
       </div>
-      <footer className="relative grid min-h-[72px] place-items-center bg-(--page) px-4 py-3 text-center text-xs text-(--muted) sm:text-[15px]">
+      <footer className="relative grid min-h-[72px] place-items-center bg-(--page) px-4 py-7 text-center text-[13px] leading-[1.4] text-(--muted) sm:py-3 sm:text-[15px] sm:leading-normal">
         <p className="text-balance wrap-anywhere">
-          © 2026 Badhon Mojumder · badhon-mojumder.github.io
+          © 2026 Badhon Mojumder · <span className="block sm:inline">badhon-mojumder.github.io</span>
         </p>
       </footer>
     </>
