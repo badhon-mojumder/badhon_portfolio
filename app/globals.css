@@ -147,7 +147,7 @@ html[lang=bn] .navlinks a { --inset: .58em; }
   width: 15.1cqw;
   font-weight: 400;
 }
-.search svg:nth-child(2) { display: none; }
+.tools .menu-trigger { display: none; }
 kbd {
   font-family: inherit;
   line-height: 1.5;
@@ -328,28 +328,39 @@ html[lang=bn] h1 { letter-spacing: normal; line-height: 1.15; }
 @media (max-width: 1150px) {
   nav { height: 62px; padding: 0 10px; }
   .logo { width: 44px; font-size: 18px; border-width: 3px; }
-  .navlinks, .admin, .search span, kbd, .search svg:first-child { display: none; }
-  .search svg:nth-child(2) { display: block; }
-  .search { order: 1; width: 40px; height: 40px; }
-  .tools { gap: 6px; }
-  .tools svg, .theme svg { width: 22px; height: 22px; }
-  .theme { width: 36px; height: 40px; }
-  .languages { height: 38px; }
-  .languages button { width: 42px; font-size: 14px; }
+  .navlinks, .languages, .search span, .search kbd { display: none; }
+  .admin span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tools { gap: 8px; }
+  .tools :is(button, .admin) { width: 40px; height: 40px; border-radius: 50%; }
+  .tools svg { width: 20px; height: 20px; }
+  .tools .search svg, .tools .admin svg { width: 18px; height: 18px; }
+  .admin { border: 0; }
+  .tools .menu-trigger { display: flex; background: var(--soft); color: var(--ink); }
+  .menu-trigger svg { stroke-width: 2.5; }
+  .logo { box-shadow: inset 0 0 0 2px var(--nav); }
 }
+.mobile-menu { height: fit-content; max-height: 85dvh; max-width: 400px; }
+.mobile-menu .jump-header { justify-content: space-between; }
+.mobile-menu .jump-header button { width: 40px; height: 40px; justify-content: center; border: 0; }
 @media (max-width: 960px) {
-  .portfolio { width: min(80%, 580px); padding-block: 12px 50px; }
-  .hero { grid-template-columns: 1fr; gap: 40px; margin-top: 44px; }
-  h1 { font-size: 19cqw; }
-  #education { font-size: clamp(16px, 4cqw, 22px); margin-top: 14px; text-wrap: initial; }
-  .intro { font-size: clamp(18px, 4.5cqw, 26px); margin-top: 22px; }
-  #skills { gap: 8px; margin-top: 24px; }
-  #skills li { font-size: 14px; height: 34px; padding: 0 11px; border-radius: 8px; }
-  .actions { gap: 10px; margin-top: 24px; }
-  .action { height: 48px; padding: 0 4cqw; font-size: clamp(14px, 4cqw, 18px); gap: 8px; }
+  .portfolio { width: min(90%, 580px); padding-block: 12px 50px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 7cqw, 40px); margin-top: clamp(20px, 6cqw, 34px); }
+  h1 { font-size: clamp(3rem, 16cqw, 5rem); }
+  #education { font-size: clamp(1rem, 4.6cqw, 1.25rem); line-height: 1.5; margin-top: 8px; text-wrap: initial; }
+  .intro { font-size: clamp(1rem, 4.8cqw, 1.25rem); line-height: 1.55; margin-top: 20px; }
+  #skills { gap: 7px; margin-top: 20px; }
+  #skills li { font-size: clamp(.8125rem, 3.9cqw, .9375rem); font-weight: 500; min-height: 2.2em; padding: .25em .8em; border-radius: 8px; }
+  .actions { gap: 10px; margin-top: 22px; }
+  .action { min-height: 46px; height: auto; padding: .65em clamp(12px, 6cqw, 24px); font-size: clamp(.875rem, 4.4cqw, 1rem); gap: 8px; }
   .action svg { width: 20px; height: 20px; }
   .collage, .collage > div { gap: 3.08cqw; }
-  .photo-frame { border-radius: 3.85cqw; }
+  .photo-frame { border-radius: 5cqw; }
 }
 
 nav {
@@ -389,6 +400,11 @@ button, .action { touch-action: manipulation; -webkit-tap-highlight-color: #0085
 }
 html[lang=bn] .bio .intro { line-height: 1.65; }
 html[lang=bn] .languages { flex-shrink: 0; }
-@media (max-width: 450px) {
-  html[lang=bn] .portfolio { width: 88%; }
+@media (max-width: 640px) {
+  nav { margin-inline: -2vw; height: 60px; padding-inline: 8px; }
+  .jump { width: 94vw; }
+  .portfolio main section h2 { font-size: clamp(1.875rem, 8.8cqw, 2.25rem); }
+}
+@media (max-width: 359px) {
+  .hero .action { padding-inline: 12px; }
 }

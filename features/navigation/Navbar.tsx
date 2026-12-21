@@ -5,7 +5,7 @@ import { useBangla, useDark, savePreference } from "@/components/ui/preferences"
 import Link from "next/link";
 import {
   Contrast, CodeXml, FolderKanban, GraduationCap, House, Languages, Mail,
-  Menu, Moon, Search, ShieldUser, Sun, UserRound, type LucideIcon,
+  Menu, Moon, Search, ShieldUser, Sun, UserRound, X, type LucideIcon,
 } from "lucide-react";
 import { profiles } from "../contact/profiles";
 
@@ -51,6 +51,7 @@ export function Navbar() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(items[0].href);
   const dialog = useRef<HTMLDialogElement>(null);
+  const menu = useRef<HTMLDialogElement>(null);
   const logo = useRef<HTMLAnchorElement>(null);
   const label = bn ? "bn" : "en";
 
@@ -154,7 +155,7 @@ export function Navbar() {
       </div>
       <div className="tools">
         <button className="search" aria-label={bn ? "খুঁজুন" : "Jump to"} aria-haspopup="dialog" onClick={() => openSearch(dialog.current)}>
-          <Search /><Menu /> <span>{bn ? "খুঁজুন..." : "Jump to..."}</span><kbd>Ctrl K</kbd>
+          <Search /> <span>{bn ? "খুঁজুন..." : "Jump to..."}</span><kbd>Ctrl K</kbd>
         </button>
         <div className="languages">
           {["en", "bn"].map(lang => (
@@ -166,8 +167,35 @@ export function Navbar() {
           onClick={toggleTheme}>
           {dark ? <Sun /> : <Moon />}
         </button>
-        <AdminLink className="admin"><ShieldUser />{bn ? "অ্যাডমিন" : "Admin"}</AdminLink>
+        <AdminLink className="admin"><ShieldUser /><span>{bn ? "অ্যাডমিন" : "Admin"}</span></AdminLink>
+        <button className="menu-trigger" aria-label={bn ? "মেনু খুলুন" : "Open menu"}
+          aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
+          <Menu />
+        </button>
       </div>
+      <dialog ref={menu} className="jump mobile-menu" aria-label={bn ? "মেনু" : "Menu"}
+        onClick={event => {
+          if (event.target === event.currentTarget) menu.current?.close();
+        }}>
+        <div className="jump-header">
+          <strong>{bn ? "মেনু" : "Menu"}</strong>
+          <button aria-label={bn ? "বন্ধ করুন" : "Close"} onClick={() => menu.current?.close()}><X /></button>
+        </div>
+        <div className="jump-list">
+          {items.map(({ icon: Icon, href, ...item }) => (
+            <a key={href} href={href} onClick={() => menu.current?.close()}
+              aria-current={active === href ? "location" : undefined}>
+              <Icon aria-hidden="true" />{item[label]}
+            </a>
+          ))}
+          <button onClick={() => {
+            changeLanguage(bn ? "en" : "bn");
+            menu.current?.close();
+          }}>
+            <Languages aria-hidden="true" />{bn ? "English" : "বাংলা"}
+          </button>
+        </div>
+      </dialog>
       <dialog ref={dialog} className="jump" aria-label={bn ? "খুঁজুন" : "Jump to"}
         onClose={() => setQuery("")}
         onClick={event => {

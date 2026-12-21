@@ -142,7 +142,17 @@
 }
 
 @container (width < 640px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .body { font-size: .9375rem; padding: 5.5cqw 5.5cqw .625rem; }
+  .tags { margin-block: .75rem; }
+  .tags li:nth-child(n) {
+    padding: .15rem .6rem;
+    border-radius: .45rem;
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--line);
+    font-weight: 500;
+  }
 }
 
 .links a { display: flex; width: auto; gap: 6px; margin: 0; font-size: 14px; font-weight: 600; }
