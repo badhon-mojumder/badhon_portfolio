@@ -15,7 +15,7 @@ export default function SignIn({ loginAction }: {
   const bn = useBangla();
   const [status, action, pending] = useActionState(loginAction ?? unavailable, loginAction ? "" : "offline");
   const messages: Record<string, string> = {
-    offline: bn ? "GitHub Pages-এ অ্যাডমিন লগইন উপলব্ধ নেই।" : "Admin sign-in is unavailable on GitHub Pages.",
+    offline: bn ? "GitHub Pages-এ লগইন বন্ধ আছে।" : "Sign-in is disabled on GitHub Pages.",
     setup: bn ? "অ্যাডমিন লগইন এখনো সেট করা হয়নি।" : "Admin sign-in is not configured yet.",
     wait: bn ? "এক মিনিট পর চেষ্টা করুন।" : "Try again in a minute.",
     invalid: bn ? "ইমেইল বা পাসওয়ার্ড সঠিক নয়।" : "Invalid email or password.",
@@ -23,7 +23,7 @@ export default function SignIn({ loginAction }: {
 
   return (
     <main className={styles.page}>
-      <form className={styles.card} action={action}>
+      <form className={`${styles.card} ${styles.signIn}`} action={action}>
         <Link href="/" className={styles.brand} aria-label="Back to portfolio">
           <span>B</span> {bn ? "পোর্টফোলিও অ্যাডমিন" : "Portfolio admin"}
         </Link>
